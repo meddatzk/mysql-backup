@@ -278,10 +278,11 @@ def delete_backup(filename):
 
 # Routen
 @app.route('/')
+@app.route('/index.html')
 def index():
     return render_template('index.html', version=APP_VERSION)
 
-@app.route('/config', methods=['GET', 'POST'])
+@app.route('/config.html', methods=['GET', 'POST'])
 def config():
     if request.method == 'POST':
         try:
@@ -380,7 +381,7 @@ def config():
     databases = load_database_configs()
     return render_template('config.html', config=config_data, databases=databases, version=APP_VERSION)
 
-@app.route('/scheduler', methods=['GET', 'POST'])
+@app.route('/scheduler.html', methods=['GET', 'POST'])
 def scheduler():
     if request.method == 'POST':
         # Speichere Scheduler-Konfiguration
@@ -400,7 +401,7 @@ def scheduler():
     scheduler_data = load_scheduler_config()
     return render_template('scheduler.html', config=scheduler_data, version=APP_VERSION)
 
-@app.route('/backups')
+@app.route('/backups.html')
 def backups():
     backup_list = list_backups()
     databases = load_database_configs()
